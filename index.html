@@ -95,7 +95,7 @@ $(function(){initNavTree('index.html','',''); });
 <div class="textblock"><p><a class="anchor" id="md_README"></a></p>
 <p><a href="https://github.com/NeuroWorknotNeo/Software-Engineering-Project/actions/workflows/ci.yml"><img src="https://github.com/NeuroWorknotNeo/Software-Engineering-Project/actions/workflows/ci.yml/badge.svg" alt="CI" style="pointer-events: none;" class="inline"/></a> <a href="https://github.com/NeuroWorknotNeo/Software-Engineering-Project/actions/workflows/docs.yml"><img src="https://github.com/NeuroWorknotNeo/Software-Engineering-Project/actions/workflows/docs.yml/badge.svg" alt="Docs" style="pointer-events: none;" class="inline"/></a></p>
 <p>Итоговый проект курса «Программная инженерия и C++ для количественного анализа и алгоритмической торговли»: <b>«Оптимизатор портфеля по Марковицу: эффективная граница и бэктест с ребалансировкой»</b>.</p>
-<p><b>Документация API:</b> <a href="https://neuroworknotneo.github.io/Software-Engineering-Project/">https://neuroworknotneo.github.io/Software-Engineering-Project/</a> · <b>Требования:</b> <a class="el" href="md_docs_2REQUIREMENTS.html">docs/REQUIREMENTS.md</a> · <b>Архитектура:</b> <a class="el" href="md_docs_2ARCHITECTURE.html">docs/ARCHITECTURE.md</a></p>
+<p><b>Отчёт:</b> <a href="report/report.pdf">report/report.pdf</a> · <b>Документация API:</b> <a href="https://neuroworknotneo.github.io/Software-Engineering-Project/">https://neuroworknotneo.github.io/Software-Engineering-Project/</a> · <b>Требования:</b> <a class="el" href="md_docs_2REQUIREMENTS.html">docs/REQUIREMENTS.md</a> · <b>Архитектура:</b> <a class="el" href="md_docs_2ARCHITECTURE.html">docs/ARCHITECTURE.md</a></p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
 Что делает программа</h1>
 <p>Консольная утилита <span class="tt">mpt</span> по историческим ценам акций Московской биржи:</p>
@@ -141,29 +141,33 @@ $(function(){initNavTree('index.html','',''); });
 <div class="line">docker run --rm mpt stats --prices data/prices.csv --cov sample</div>
 <div class="line">docker run --rm -v &quot;$PWD/my_data:/data&quot; mpt stats --prices /data/prices.csv   # свои данные</div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Отчёт</h1>
+<p>Итоговый отчёт — <a href="report/report.pdf">report/report.pdf</a>, исходник — <span class="tt">report/report.tex</span> (XeLaTeX, шрифты CMU). Рисунки берутся из <span class="tt">results/</span> и <span class="tt">report/figures/</span>. Пересборка:</p>
+<div class="fragment"><div class="line">cd report &amp;&amp; latexmk -xelatex report.tex</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Результаты экспериментов</h1>
 <p>Все результаты для отчёта (бэктесты с разными параметрами, эффективные границы, графики, сводная таблица) лежат в <a href="results/">results/</a> и пересчитываются одной командой:</p>
 <div class="fragment"><div class="line">scripts/run_experiments.sh</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Графики</h1>
 <p>Скриптам нужен matplotlib (<span class="tt">pip install matplotlib</span>):</p>
 <div class="fragment"><div class="line">python3 scripts/plot_frontier.py frontier.csv --portfolios portfolios.csv --out frontier.png</div>
 <div class="line">python3 scripts/plot_backtest.py equity.csv --exclude max-sharpe/short --log --out backtest.png</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Тесты и бенчмарки</h1>
 <div class="fragment"><div class="line">ctest --test-dir build --output-on-failure</div>
 <div class="line">./build/bench/mpt_bench</div>
 </div><!-- fragment --><p>Тесты сверяют результаты с эталонами из numpy и scikit-learn и проверяют обработку некорректных данных. Бенчмарки измеряют скорость оценки ковариации.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Стиль кода</h1>
 <p>Код следует <a href="https://github.com/yandexdataschool/algorithms/blob/master/src/styleguide.md">стайлгайду курса</a> (Google C++ Style Guide с отступом 4 пробела и строками до 100 символов). Проверка:</p>
 <div class="fragment"><div class="line">clang-format --dry-run --Werror src/*.cpp src/*/*.cpp include/quant/*/*.hpp tests/*.cpp bench/*.cpp</div>
 <div class="line">cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON</div>
 <div class="line">clang-tidy -p build src/*.cpp src/*/*.cpp</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Документация</h1>
 <div class="fragment"><div class="line">doxygen docs/Doxyfile   # результат в docs/html/index.html</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
 Структура проекта</h1>
 <div class="fragment"><div class="line">.</div>
 <div class="line">├── include/quant/      # публичные заголовки: data/, stats/, optim/, backtest/, io/</div>
@@ -174,13 +178,14 @@ $(function(){initNavTree('index.html','',''); });
 <div class="line">├── data/               # цены и сплиты</div>
 <div class="line">├── results/            # результаты экспериментов (scripts/run_experiments.sh)</div>
 <div class="line">├── docs/               # требования, архитектура, Doxyfile</div>
+<div class="line">├── report/             # итоговый отчёт (LaTeX и PDF)</div>
 <div class="line">├── .github/workflows/  # CI/CD (GitHub Actions)</div>
 <div class="line">├── Dockerfile          # сборка и запуск в контейнере</div>
 <div class="line">├── .clang-format       # форматирование кода</div>
 <div class="line">├── .clang-tidy         # статический анализ и проверка имён</div>
 <div class="line">├── AGENTS.md           # инструкции для ИИ-агентов</div>
 <div class="line">└── CLAUDE.md           # подключает AGENTS.md для Claude Code</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
 CI/CD</h1>
 <ul>
 <li><b>CI</b> (<span class="tt">.github/workflows/ci.yml</span>) — на каждый push и pull request три задачи: <span class="tt">style</span> — проверка форматирования (clang-format) и статический анализ (clang-tidy); <span class="tt">build-test-bench</span> — сборка, запуск утилиты, тесты, бенчмарки (результаты — в логе и в summary запуска); <span class="tt">docker</span> — сборка Docker-образа (с прогоном тестов) и запуск контейнера.</li>
