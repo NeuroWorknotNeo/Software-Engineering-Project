@@ -7,7 +7,8 @@
 и алгоритмической торговли»: **«Оптимизатор портфеля по Марковицу: эффективная граница
 и бэктест с ребалансировкой»**.
 
-**Документация API:** https://neuroworknotneo.github.io/Software-Engineering-Project/
+**Отчёт:** [report/report.pdf](report/report.pdf)
+· **Документация API:** https://neuroworknotneo.github.io/Software-Engineering-Project/
 · **Требования:** [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
 · **Архитектура:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
@@ -82,6 +83,15 @@ docker run --rm mpt stats --prices data/prices.csv --cov sample
 docker run --rm -v "$PWD/my_data:/data" mpt stats --prices /data/prices.csv   # свои данные
 ```
 
+## Отчёт
+
+Итоговый отчёт — [report/report.pdf](report/report.pdf), исходник — `report/report.tex`
+(XeLaTeX, шрифты CMU). Рисунки берутся из `results/` и `report/figures/`. Пересборка:
+
+```bash
+cd report && latexmk -xelatex report.tex
+```
+
 ## Результаты экспериментов
 
 Все результаты для отчёта (бэктесты с разными параметрами, эффективные границы, графики,
@@ -139,6 +149,7 @@ doxygen docs/Doxyfile   # результат в docs/html/index.html
 ├── data/               # цены и сплиты
 ├── results/            # результаты экспериментов (scripts/run_experiments.sh)
 ├── docs/               # требования, архитектура, Doxyfile
+├── report/             # итоговый отчёт (LaTeX и PDF)
 ├── .github/workflows/  # CI/CD (GitHub Actions)
 ├── Dockerfile          # сборка и запуск в контейнере
 ├── .clang-format       # форматирование кода
